@@ -1,19 +1,16 @@
 {
+  "extends": "../tsconfig.node-base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ES2022"],
+    // src/web runs in the browser (and in a worker), src/cli runs in node.
+    // typescript 6 no longer picks up node_modules/@types on its own, so `types` is explicit.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"],
-    "strict": true,
+
+    // Stricter than the shared base: the solver indexes into grids and paths constantly.
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
-    "noFallthroughCasesInSwitch": true,
-    "isolatedModules": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
+
     "outDir": "dist",
     "rootDir": "src",
     "declaration": true,

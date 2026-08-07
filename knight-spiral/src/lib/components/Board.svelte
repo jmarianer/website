@@ -250,7 +250,7 @@
 
   // Pure render: reacts to count/centerX/centerY/scale, never writes them.
   $effect(() => {
-    const _count = count; // dependency: redraw whenever placements grows
+    void count; // dependency: redraw whenever placements grows
     draw();
   });
 </script>

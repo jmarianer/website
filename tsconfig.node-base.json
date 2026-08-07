@@ -1,0 +1,9 @@
+{
+  // Code that runs outside the browser: build configs and CLIs. No DOM lib, and a
+  // target low enough for the node versions we support.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"]
+  }
+}

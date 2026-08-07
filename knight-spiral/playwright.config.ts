@@ -1,6 +1,3 @@
-import { defineConfig } from '@playwright/test';
+import svelteBase from '../playwright.svelte-base.ts';
 
-export default defineConfig({
-  webServer: { command: 'npm run build && npm run preview', port: 4173 },
-  testMatch: '**/*.e2e.{ts,js}'
-});
+export default svelteBase;

@@ -1,0 +1,20 @@
+{
+  // Options every workspace package agrees on. Group bases (tsconfig.react-base.json,
+  // tsconfig.node-base.json, tsconfig.svelte-base.json) extend this and add the
+  // target/lib/emit settings that differ between a browser app, a node script and SvelteKit.
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  }
+}

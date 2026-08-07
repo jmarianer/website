@@ -1,0 +1,7 @@
+{
+  // React apps that also run @deepkit/type at runtime. `reflection` is read by
+  // @deepkit/type-compiler rather than tsc, and it walks the `extends` chain itself,
+  // so it has to stay a top-level key rather than move into compilerOptions.
+  "extends": "./tsconfig.react-base.json",
+  "reflection": true
+}
