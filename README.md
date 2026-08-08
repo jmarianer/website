@@ -55,3 +55,12 @@ one or more project names to deploy only those:
     scripts/deploy.sh                        # deploy everything
     scripts/deploy.sh boobtree                # deploy just boobtree
     scripts/deploy.sh wordsearch lok-solver   # deploy a couple
+
+## Firebase database rules
+
+`database.rules.json` at the repo root holds the security rules for the
+Realtime Database shared by crosswords, boobtree, and passthepic. It is
+symlinked into `crosswords/` and `boobtree/` so each project's emulator
+(and therefore `pnpm test:e2e`) enforces the same rules as production.
+Production rules deploy through Terraform (`terraform/firebase.tf`), which
+pushes the file whenever its hash changes.

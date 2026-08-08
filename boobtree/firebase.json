@@ -1,4 +1,8 @@
 {
+  "database": [
+    { "instance": "boobtree-test", "rules": "database.rules.json" },
+    { "instance": "passthepic-test", "rules": "database.rules.json" }
+  ],
   "emulators": {
     "database": {
       "host": "127.0.0.1",
