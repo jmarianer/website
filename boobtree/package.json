@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "playwright:install": "playwright install",
-    "test:e2e": "firebase emulators:exec \"playwright test\""
+    "test:e2e": "jsonnet ../database.rules.jsonnet -o database.rules.json && firebase emulators:exec \"playwright test\""
   },
   "dependencies": {
     "@deepkit/type": "^1.0.15",

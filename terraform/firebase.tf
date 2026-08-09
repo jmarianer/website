@@ -15,16 +15,17 @@
 // firebaserules API only covers Firestore and Storage -- so push them
 // through the database's own management endpoint whenever the file changes.
 resource "terraform_data" "database_rules" {
-  triggers_replace = filesha256("${path.module}/../database.rules.json")
+  triggers_replace = filesha256("${path.module}/../database.rules.jsonnet")
 
   provisioner "local-exec" {
     command = <<-EOT
+      jsonnet ${path.module}/../database.rules.jsonnet | \
       curl -sf -X PUT \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-        -d @${path.module}/../database.rules.json \
+        --data-binary @- \
         "https://prefab-conquest-186122-default-rtdb.firebaseio.com/.settings/rules.json"
     EOT
-    // TODO: Once the database instance works, replace the URL above with 
+    // TODO: Once the database instance works, replace the URL above with
     //  "${google_firebase_database_instance.default.database_url}/.settings/rules.json"
   }
 }

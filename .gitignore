@@ -3,6 +3,9 @@ _site
 _drafts
 .jekyll-cache/
 
+# Generated from database.rules.jsonnet
+database.rules.json
+
 # Terraform
 .terraform
 terraform.tfstate
