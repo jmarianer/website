@@ -1,7 +1,16 @@
 // Firebase Realtime Database security rules shared by crosswords, boobtree, and passthepic.
 // Render with: jsonnet database.rules.jsonnet -o database.rules.json
 
-local gameRules = {
+local isBoolean = { ".validate": "newData.isBoolean()" };
+
+local isNumber = { ".validate": "newData.isNumber()" };
+
+local isString(minLen=null, maxLen=null) =
+  local minCheck = if minLen != null then " && newData.val().length >= " + minLen else "";
+  local maxCheck = if maxLen != null then " && newData.val().length <= " + maxLen else "";
+  { ".validate": "newData.isString()" + minCheck + maxCheck };
+
+local boobtreeRules = {
   "$game": {
     ".read": true,
     "id": {
@@ -13,14 +22,13 @@ local gameRules = {
     },
     "players": {
       ".write": true,
-      "$index": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+      "$index": isString(minLen=1, maxLen=30),
     },
     "archive": {
       "$round": {
         "$player": {
           ".write": "!data.exists()",
-          ".validate": "newData.isString() && newData.val().length <= 2000000",
-        },
+        } + isString(maxLen=2000000),
       },
     },
   },
@@ -36,36 +44,36 @@ local gameRules = {
         "cells": {
           "$row": {
             "$col": {
-              "solution": { ".validate": "newData.isString() && newData.val().length <= 1" },
-              "author": { ".validate": "newData.isString() && newData.val().length <= 16" },
-              "isPencil": { ".validate": "newData.isBoolean()" },
-              "wordBoundaryAcross": { ".validate": "newData.isBoolean()" },
-              "wordBoundaryDown": { ".validate": "newData.isBoolean()" },
+              "solution": isString(maxLen=1),
+              "author": isString(maxLen=16),
+              "isPencil": isBoolean,
+              "wordBoundaryAcross": isBoolean,
+              "wordBoundaryDown": isBoolean,
             },
           },
         },
         "presence": {
           "$client": {
             ".validate": "newData.hasChildren(['color'])",
-            "color": { ".validate": "newData.isString() && newData.val().length <= 16" },
-            "row": { ".validate": "newData.isNumber()" },
-            "col": { ".validate": "newData.isNumber()" },
-            "clueNumber": { ".validate": "newData.isNumber()" },
-            "direction": { ".validate": "newData.isNumber()" },
+            "color": isString(maxLen=16),
+            "row": isNumber,
+            "col": isNumber,
+            "clueNumber": isNumber,
+            "direction": isNumber,
           },
         },
         "sharedCursor": {
           ".validate": "newData.hasChildren(['color', 'row', 'col'])",
-          "color": { ".validate": "newData.isString() && newData.val().length <= 16" },
-          "row": { ".validate": "newData.isNumber()" },
-          "col": { ".validate": "newData.isNumber()" },
-          "clueNumber": { ".validate": "newData.isNumber()" },
-          "direction": { ".validate": "newData.isNumber()" },
+          "color": isString(maxLen=16),
+          "row": isNumber,
+          "col": isNumber,
+          "clueNumber": isNumber,
+          "direction": isNumber,
         },
-        "togetherMode": { ".validate": "newData.isBoolean()" },
+        "togetherMode": isBoolean,
       },
     },
-    "boobtree": gameRules,
-    "passthepic": gameRules,
+    "boobtree": boobtreeRules,
+    "passthepic": boobtreeRules,
   },
 }
