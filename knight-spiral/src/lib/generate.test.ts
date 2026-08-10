@@ -72,24 +72,24 @@ describe('generatePlacements', () => {
         expect(occupied.has(key)).toBe(false);
         for (let c = 0; c < colorCount; c++) {
           if (c !== piece.color) {
-            expect(attackedByColor[c].has(key)).toBe(false);
+            expect(attackedByColor[c]!.has(key)).toBe(false);
           }
         }
 
         // No earlier spiral cell was a legal alternative.
         for (let n = 0; n < piece.index; n++) {
-          const candidate = spiral[n];
+          const candidate = spiral[n]!;
           const candidateKey = `${candidate.x},${candidate.y}`;
           const isOccupied = occupied.has(candidateKey);
           const isAttacked = Array.from({ length: colorCount }, (_, c) => c).some(
-            (c) => c !== piece.color && attackedByColor[c].has(candidateKey)
+            (c) => c !== piece.color && attackedByColor[c]!.has(candidateKey)
           );
           expect(isOccupied || isAttacked).toBe(true);
         }
 
         occupied.add(key);
-        for (const { a, b } of attackVectorsByColor[piece.color]) {
-          attackedByColor[piece.color].add(`${piece.x + a},${piece.y + b}`);
+        for (const { a, b } of attackVectorsByColor[piece.color]!) {
+          attackedByColor[piece.color]!.add(`${piece.x + a},${piece.y + b}`);
         }
       }
     });

@@ -72,7 +72,9 @@ export function generatePlacements(
     const color = i % colorCount;
     const colorBit = 1 << color;
 
-    let idx = nextIndexByColor[color];
+    // Safe: color is always in [0, colorCount), and both per-color arrays
+    // below are sized colorCount.
+    let idx = nextIndexByColor[color]!;
     let cell = spiral.at(idx);
     let key = cellKey(cell.x, cell.y);
     while (occupied.has(key) || ((attackMask.get(key) ?? 0) & ~colorBit) !== 0) {
@@ -87,7 +89,7 @@ export function generatePlacements(
     }
 
     occupied.add(key);
-    for (const { a, b } of attackVectorsByColor[color]) {
+    for (const { a, b } of attackVectorsByColor[color]!) {
       const attackedKey = cellKey(cell.x + a, cell.y + b);
       attackMask.set(attackedKey, (attackMask.get(attackedKey) ?? 0) | colorBit);
     }

@@ -52,7 +52,7 @@
       indexedPlacements = placements;
     }
     for (let i = indexedCount; i < placements.length; i++) {
-      const p = placements[i];
+      const p = placements[i]!;
       const key = chunkKey(Math.floor(p.x / CHUNK_SIZE), Math.floor(p.y / CHUNK_SIZE));
       let bucket = chunks.get(key);
       if (!bucket) {
@@ -133,7 +133,7 @@
           if (right < 0 || left > rect.width || bottom < 0 || top > rect.height) {
             continue;
           }
-          ctx.fillStyle = COLOR_PALETTE[p.color % COLOR_PALETTE.length];
+          ctx.fillStyle = COLOR_PALETTE[p.color % COLOR_PALETTE.length]!;
           ctx.fillRect(left, top, right - left, bottom - top);
         }
       }
@@ -157,7 +157,10 @@
 
   /** Distance and midpoint between the first two active pointers. */
   function pinchState() {
-    const [a, b] = [...activePointers.values()];
+    // Safe: only called with 2+ active pointers (see call sites below).
+    const values = [...activePointers.values()];
+    const a = values[0]!;
+    const b = values[1]!;
     return {
       distance: Math.hypot(b.x - a.x, b.y - a.y),
       midX: (a.x + b.x) / 2,

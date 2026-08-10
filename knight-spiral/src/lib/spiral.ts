@@ -58,6 +58,7 @@ export class SpiralCache {
     while (this.points.length <= index) {
       this.points.push(step(this.state));
     }
-    return this.points[index];
+    // Safe: the loop above guarantees points.length > index.
+    return this.points[index]!;
   }
 }

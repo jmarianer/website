@@ -22,7 +22,8 @@
 
   function setNumber(index: number, key: 'a' | 'b', raw: string) {
     const value = Math.max(0, Math.floor(Number(raw) || 0));
-    pieces[index] = { ...pieces[index], [key]: value };
+    const offset = pieces[index]!;
+    pieces[index] = key === 'a' ? { a: value, b: offset.b } : { a: offset.a, b: value };
   }
 
   function addPiece() {

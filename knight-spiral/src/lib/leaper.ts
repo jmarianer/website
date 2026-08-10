@@ -137,10 +137,11 @@ export function leaperAttackOffsets({ a, b }: Offset): Offset[] {
   const seen = new Set<string>();
   const result: Offset[] = [];
 
-  for (const [da, db] of [
+  const pairs: [number, number][] = [
     [a, b],
     [b, a]
-  ]) {
+  ];
+  for (const [da, db] of pairs) {
     for (const sa of [1, -1]) {
       for (const sb of [1, -1]) {
         const x = da * sa;
