@@ -1,9 +1,10 @@
 {
-  // Code that runs outside the browser: build configs and CLIs. No DOM lib, and a
-  // target low enough for the node versions we support.
+  // Code that runs outside the browser: build configs and CLIs. No DOM lib, and
+  // a lib version matched to the node versions we support (target is ESNext
+  // everywhere since nothing in this repo relies on tsc's own downleveling).
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ESNext",
     "lib": ["ES2022"]
   }
 }
