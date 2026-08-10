@@ -46,18 +46,14 @@
   ];
 
   function tryToFind(word: string, i: number, j: number, wordIndex: number): Array<Answer> {
+    const width = gridCells[0]?.length ?? 0;
     return DIRECTIONS.flatMap(({ di, dj }, direction) => {
       if (
         word.split('').every((char, k) => {
           const ni = i + k * di;
           const nj = j + k * dj;
-          return (
-            ni >= 0 &&
-            ni < gridCells.length &&
-            nj >= 0 &&
-            nj < gridCells[0].length &&
-            gridCells[ni][nj] === char
-          );
+          if (ni < 0 || ni >= gridCells.length || nj < 0 || nj >= width) return false;
+          return gridCells[ni]?.[nj] === char;
         })
       ) {
         return {
@@ -85,7 +81,8 @@
   const problemVectors = $derived(allVectors.filter(([_, answers]) => answers.length !== 1));
 
   function answerString({ iStart, jStart, iEnd, jEnd, direction }: Answer): string {
-    return `r${iStart + 1}c${jStart + 1} ${DIRECTIONS[direction].name} r${iEnd + 1}c${jEnd + 1}`;
+    // Safe: direction is always an index produced by DIRECTIONS.flatMap above.
+    return `r${iStart + 1}c${jStart + 1} ${DIRECTIONS[direction]!.name} r${iEnd + 1}c${jEnd + 1}`;
   }
 
   function computeLines() {
@@ -95,8 +92,10 @@
     lines = allVectors
       .flatMap(([_, answers]) => answers)
       .map(({ iStart, jStart, iEnd, jEnd }) => {
-        const a = cellEls[`r${iStart}c${jStart}`].getBoundingClientRect();
-        const b = cellEls[`r${iEnd}c${jEnd}`].getBoundingClientRect();
+        // Safe: every (i, j) in an answer comes from gridCells, and every
+        // grid cell has a bound cellEls entry once the table has rendered.
+        const a = cellEls[`r${iStart}c${jStart}`]!.getBoundingClientRect();
+        const b = cellEls[`r${iEnd}c${jEnd}`]!.getBoundingClientRect();
         return {
           x1: a.left + a.width / 2 - tableRect.left,
           y1: a.top + a.height / 2 - tableRect.top,
@@ -135,10 +134,11 @@
     <summary>Found cleanly</summary>
     <table class="clean-vectors">
       <tbody>
-        {#each cleanVectors as [word, [answer]], i (i)}
+        {#each cleanVectors as [word, answers], i (i)}
           <tr>
             <td class="word">{word}</td>
-            <td>{answerString(answer)}</td>
+            <!-- Safe: cleanVectors is filtered to answers.length === 1. -->
+            <td>{answerString(answers[0]!)}</td>
           </tr>
         {/each}
       </tbody>
