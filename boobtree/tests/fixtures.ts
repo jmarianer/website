@@ -67,7 +67,7 @@ export const test = base.extend<Fixtures>({
     await expect(instructionsLocator).toHaveText(
       /^Please share this join link or the code [A-Z]{4} with the rest of your party$/
     );
-    const gameId = (await instructionsLocator.textContent())!.match(/code ([A-Z]{4})/)![1];
+    const gameId = (await instructionsLocator.textContent())!.match(/code ([A-Z]{4})/)![1]!;
 
     const joinHref = await adminPage.getByRole('link', { name: 'join link' }).getAttribute('href');
     expect(joinHref).toEqual(`/game/${gameId}/join`);

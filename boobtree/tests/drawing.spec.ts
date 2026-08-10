@@ -15,7 +15,7 @@ test('Done is disabled on a blank canvas and enabled after a stroke', async ({ s
   const { playerPages } = await startedGame(3);
   await advanceToDrawingRound(playerPages);
 
-  const page = playerPages[0];
+  const page = playerPages[0]!;
   const done = page.getByRole('button', { name: 'Done' });
   await expect(done).toBeDisabled();
   await drawOnCanvas(page);
@@ -31,7 +31,7 @@ test('clicking a color swatch moves the active class', async ({ startedGame }) =
   const { playerPages } = await startedGame(3);
   await advanceToDrawingRound(playerPages);
 
-  const colorPicker = playerPages[0].locator('#color-picker');
+  const colorPicker = playerPages[0]!.locator('#color-picker');
 
   // Default selected color is black
   await expect(colorPicker.locator('.swatch-container.black')).toHaveClass(/active/);
@@ -45,7 +45,7 @@ test('clicking a thickness swatch moves the active class', async ({ startedGame 
   const { playerPages } = await startedGame(3);
   await advanceToDrawingRound(playerPages);
 
-  const swatches = playerPages[0].locator('#thickness-picker > div.swatch-container');
+  const swatches = playerPages[0]!.locator('#thickness-picker > div.swatch-container');
   await expect(swatches.nth(2)).toHaveClass(/active/);
 
   await swatches.nth(0).click();

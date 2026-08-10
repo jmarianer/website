@@ -24,13 +24,13 @@ test('passthepic: no "boob" appears anywhere in the happy path', async ({ browse
   // Admin + a player after joining
   const { adminPage, playerPages } = await startedGame(3);
   await assertNoBoobs(adminPage);
-  await assertNoBoobs(playerPages[0]);
+  await assertNoBoobs(playerPages[0]!);
 
   // Mid-game (drawing round)
   for (const page of playerPages) {
     await page.getByPlaceholder('e.g., A cat wearing a superhero cape').fill('phrase');
     await page.getByRole('button', { name: 'Done' }).click();
   }
-  await expect(playerPages[0].locator('#instructions')).toHaveText('Draw this phrase:');
-  await assertNoBoobs(playerPages[0]);
+  await expect(playerPages[0]!.locator('#instructions')).toHaveText('Draw this phrase:');
+  await assertNoBoobs(playerPages[0]!);
 });

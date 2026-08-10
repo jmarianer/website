@@ -34,7 +34,7 @@ const webServer = (app: FirebaseApp) => ({
  * webServer (an object rather than a list) is what makes playwright infer that baseURL.
  * Several apps get one project each, split by testMatch/testIgnore.
  */
-export default function firebaseBase([first, ...rest]: FirebaseApp[]): PlaywrightTestConfig {
+export default function firebaseBase([first, ...rest]: [FirebaseApp, ...FirebaseApp[]]): PlaywrightTestConfig {
   const apps = [first, ...rest];
 
   const shared: PlaywrightTestConfig = {

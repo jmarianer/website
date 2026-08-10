@@ -19,7 +19,8 @@ function GameStarted() {
   const { game } = useCurrentGame();
   return <div>
     <RoundIndicator />
-    {game.players.map((player, i) => <div key={i}>{game.archive[game.currentRound][i] ? "✓" : "✗"} {player}</div>)}
+    {/* Safe: GameStarted only renders while currentRound < totalRounds, so archive[currentRound] exists. */}
+    {game.players.map((player, i) => <div key={i}>{game.archive[game.currentRound]![i] ? "✓" : "✗"} {player}</div>)}
   </div>;
 }
 

@@ -127,7 +127,7 @@ export function GameArchive() {
                 width: IMAGE_WIDTH * scalingFactor,
                 height: IMAGE_HEIGHT * scalingFactor,
               }}
-              src={archive[roundNo][player]!}
+              src={archive[roundNo]![player]!}
               alt={`Round ${roundNo} drawing by ${players[player]}`} />
           </div>
         );
@@ -140,7 +140,7 @@ export function GameArchive() {
               className="text"
               width={IMAGE_WIDTH * scalingFactor}
               height={TEXT_HEIGHT * scalingFactor}
-              text={archive[roundNo][player] || ''}
+              text={archive[roundNo]![player] || ''}
             />
           </div>
         );
@@ -155,7 +155,7 @@ export function GameArchive() {
           className="text"
           width={IMAGE_WIDTH * scalingFactor}
           height={TEXT_HEIGHT * scalingFactor}
-          text={archive[0][firstPlayer] || ''}
+          text={archive[0]![firstPlayer] || ''}
         />
         <div className="spacer" />
         <div className="player-name">Ended with {players[lastPlayer]}:</div>
@@ -163,7 +163,7 @@ export function GameArchive() {
           className="text"
           width={IMAGE_WIDTH * scalingFactor}
           height={TEXT_HEIGHT * scalingFactor}
-          text={archive[totalRounds - 1][lastPlayer] || ''}
+          text={archive[totalRounds - 1]![lastPlayer] || ''}
         />
       </div>
     );

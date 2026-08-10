@@ -10,7 +10,7 @@ function mungeOldArchive1(oldArchive: {
   _id: {$oid: string};
 }, newId: string): any {
   const players = [...new Set(oldArchive.archive.flatMap(x => x.flatMap(x => x.player_name)))];
-  const rounds = oldArchive.archive[0].length;
+  const rounds = oldArchive.archive[0]!.length;
   const newArchive: Array<Record<number, string | null>> = [];
   while (newArchive.length < rounds) {
     newArchive.push({});
@@ -19,7 +19,7 @@ function mungeOldArchive1(oldArchive: {
   for (const oldChain of oldArchive.archive) {
     oldChain.forEach(({player_name, phrase_or_drawing}, round_no) => {
       const player_no = players.findIndex(p => p === player_name);
-      newArchive[round_no][player_no] = phrase_or_drawing;
+      newArchive[round_no]![player_no] = phrase_or_drawing;
     });
   }
 

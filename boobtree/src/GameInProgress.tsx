@@ -59,7 +59,7 @@ export function GameInProgress() {
       ? <div id="instructions">The game hasn't started yet. Please wait for the admin to start the game.</div>
       : currentRound >= totalRounds
       ? <div id="instructions">The game is over. Please wait for the admin to show the archives.</div>
-      : userId in archive[currentRound]
+      : userId in archive[currentRound]!
       ? <PleaseWait allowAudio={allowAudio} setAllowAudio={setAllowAudio} />
       : currentRound === 0
       ? <FirstRound />
@@ -132,7 +132,7 @@ function DrawingRound() {
   return <>
     <RoundIndicator />
     <div id="instructions">Draw this phrase:</div>
-    <div id="phrase-to-draw">{archive[currentRound - 1][(userId + players.length - 1) % players.length]}</div>
+    <div id="phrase-to-draw">{archive[currentRound - 1]![(userId + players.length - 1) % players.length]}</div>
     <div id="drawing-area-container" ref={setDrawingAreaContainer}>
       <div id="drawing-area">
         <canvas ref={canvasRef} />
@@ -175,7 +175,7 @@ function WritingRound() {
   }}>
     <RoundIndicator />
     <div id="instructions">Describe this drawing:</div>
-    <img id="drawing-to-describe" src={archive[currentRound - 1][(userId + players.length - 1) % players.length]!} alt="Previous drawing" />
+    <img id="drawing-to-describe" src={archive[currentRound - 1]![(userId + players.length - 1) % players.length]!} alt="Previous drawing" />
     <input type="text" className="phrase-input" ref={phraseRef} placeholder="e.g., A cat wearing a superhero cape" required pattern=".*\S.*"></input>
     <button id="done" type="submit">Done</button>
   </form>;
@@ -187,7 +187,7 @@ type PleaseWaitProps = {
 };
 function PleaseWait({allowAudio, setAllowAudio}: PleaseWaitProps) {
   const { game: { archive, currentRound, players } } = useCurrentGame();
-  const playersDone = Object.keys(archive[currentRound]).length;
+  const playersDone = Object.keys(archive[currentRound]!).length;
   return <>
     <RoundIndicator />
     <div id="instructions">Please wait for other players to finish this round...</div>

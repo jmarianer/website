@@ -7,7 +7,7 @@ async function completeThreePlayerGame(
   descriptions: string[],
 ) {
   for (const [i, page] of playerPages.entries()) {
-    await page.getByPlaceholder('e.g., A cat wearing a superhero cape').fill(phrases[i]);
+    await page.getByPlaceholder('e.g., A cat wearing a superhero cape').fill(phrases[i]!);
     await page.getByRole('button', { name: 'Done' }).click();
   }
   for (const page of playerPages) {
@@ -17,7 +17,7 @@ async function completeThreePlayerGame(
   }
   for (const [i, page] of playerPages.entries()) {
     await expect(page.locator('#instructions')).toHaveText('Describe this drawing:');
-    await page.getByPlaceholder('e.g., A cat wearing a superhero cape').fill(descriptions[i]);
+    await page.getByPlaceholder('e.g., A cat wearing a superhero cape').fill(descriptions[i]!);
     await page.getByRole('button', { name: 'Done' }).click();
   }
 }
@@ -40,7 +40,7 @@ test('archive content: one slide of each SlideType', async ({ startedGame }) => 
   await adminPage.keyboard.press('ArrowDown');
   const aliceWroteSlide = adminPage.locator('.slide')
     .filter({ hasText: `${alice} wrote:` })
-    .filter({ hasText: phrases[0] });
+    .filter({ hasText: phrases[0]! });
   await expect(aliceWroteSlide).toBeInViewport();
 
   // Slide 2: Bob drew (Drawing)
@@ -53,7 +53,7 @@ test('archive content: one slide of each SlideType', async ({ startedGame }) => 
   await adminPage.keyboard.press('ArrowDown');
   const charlieWroteSlide = adminPage.locator('.slide')
     .filter({ hasText: `${charlie} wrote:` })
-    .filter({ hasText: descriptions[2] });
+    .filter({ hasText: descriptions[2]! });
   await expect(charlieWroteSlide).toBeInViewport();
 
   // Slide 4: end-of-chain "Started with Alice / Ended with Charlie" (Fullscreen)
