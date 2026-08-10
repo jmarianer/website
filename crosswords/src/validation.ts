@@ -7,11 +7,11 @@ export function isPuzzleEmpty(puzzle: Puzzle): boolean {
 export function isRotationallySymmetric(puzzle: Puzzle): boolean {
   const rows = puzzle.cells.length;
   if (rows === 0) return true;
-  const cols = puzzle.cells[0].length;
+  const cols = puzzle.cells[0]!.length;
   for (let r = 1; r < rows - 1; r++) {
     for (let c = 1; c < cols - 1; c++) {
-      const a = puzzle.cells[r][c].isFillable();
-      const b = puzzle.cells[rows - 1 - r][cols - 1 - c].isFillable();
+      const a = puzzle.cellAt(r, c).isFillable();
+      const b = puzzle.cellAt(rows - 1 - r, cols - 1 - c).isFillable();
       if (a !== b) return false;
     }
   }
@@ -21,7 +21,7 @@ export function isRotationallySymmetric(puzzle: Puzzle): boolean {
 export function isConnected(puzzle: Puzzle): boolean {
   const rows = puzzle.cells.length;
   if (rows === 0) return true;
-  const cols = puzzle.cells[0].length;
+  const cols = puzzle.cells[0]!.length;
   const visited: boolean[][] = puzzle.cells.map(row => row.map(() => false));
 
   // Flood-fill from a single starting cell. If the grid is connected, that one
@@ -29,21 +29,21 @@ export function isConnected(puzzle: Puzzle): boolean {
   const start = puzzle.cells.flat().find(cell => cell.isFillable());
   if (start) {
     const queue: [number, number][] = [[start.position.row, start.position.col]];
-    visited[start.position.row][start.position.col] = true;
+    visited[start.position.row]![start.position.col] = true;
     while (queue.length > 0) {
       const [cr, cc] = queue.shift()!;
       for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
         const nr = cr + dr;
         const nc = cc + dc;
         if (nr < 1 || nr >= rows - 1 || nc < 1 || nc >= cols - 1) continue;
-        if (!puzzle.cells[nr][nc].isFillable() || visited[nr][nc]) continue;
-        visited[nr][nc] = true;
+        if (!puzzle.cellAt(nr, nc).isFillable() || visited[nr]![nc]) continue;
+        visited[nr]![nc] = true;
         queue.push([nr, nc]);
       }
     }
   }
 
   return puzzle.cells.every((row, r) =>
-    row.every((cell, c) => !cell.isFillable() || visited[r][c])
+    row.every((cell, c) => !cell.isFillable() || visited[r]![c])
   );
 }

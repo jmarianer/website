@@ -79,6 +79,13 @@ export class Puzzle {
     public clues: Clue[] = []
   ) {}
 
+  // cells is always a complete rectangular grid, so an in-bounds (row, col)
+  // is always populated; out-of-bounds is a caller bug, not something to
+  // handle here.
+  cellAt(row: number, col: number): Cell {
+    return this.cells[row]![col]!;
+  }
+
   isComplete(): boolean {
     return this.cells.flat().every(cell => cell.isComplete());
   }

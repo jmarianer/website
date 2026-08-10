@@ -3,19 +3,22 @@ import './crosswords.scss';
 
 type Props = {
   crossword: Puzzle;
-  position?: Position;
-  clue?: Clue;
-  onClick?: (cell: Cell) => void;
+  // `| undefined` on these: callers pass straight through from state that can
+  // be undefined, and exactOptionalPropertyTypes distinguishes that from the
+  // key being absent entirely.
+  position?: Position | undefined;
+  clue?: Clue | undefined;
+  onClick?: ((cell: Cell) => void) | undefined;
   // Palette keys, not colours: `row-col` to the people whose cursors are there.
-  cursors?: Record<string, string[]>;
+  cursors?: Record<string, string[]> | undefined;
 }
 
 type CellProps = {
   cell: Cell;
-  position?: Position;
-  clue?: Clue;
-  onClick?: (cell: Cell) => void;
-  cursors?: string[];
+  position?: Position | undefined;
+  clue?: Clue | undefined;
+  onClick?: ((cell: Cell) => void) | undefined;
+  cursors?: string[] | undefined;
 }
 
 // One corner each, so two people on a cell never stack or need ordering rules.

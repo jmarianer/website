@@ -47,7 +47,7 @@ export function Crossword() {
     zoomRef.current = zoom;
   }
 
-  const cell = position ? crossword?.cells[position.row][position.col] : null;
+  const cell = position ? crossword?.cells[position.row]?.[position.col] : null;
 
   function share() {
     navigator.clipboard.writeText(window.location.href);
@@ -92,7 +92,7 @@ export function Crossword() {
 
   function setCell(cell: Cell) {
     if (position?.row === cell.position.row && position?.col === cell.position.col) {
-      const next = (cell.clues.length > 1 && currentClue?.equals(cell.clues[0]))
+      const next = (cell.clues.length > 1 && currentClue?.equals(cell.clues[0]!))
         ? cell.clues[1]
         : cell.clues[0];
       setCurrentClue(next);
@@ -122,11 +122,11 @@ export function Crossword() {
         row < 0 ||
         row >= crossword.cells.length ||
         col < 0 ||
-        col >= crossword.cells[row].length) {
+        col >= crossword.cells[row]!.length) {
         return;
       }
 
-      const cell = crossword.cells[row][col];
+      const cell = crossword.cellAt(row, col);
       if (cell.isFillable()) {
         setCell(cell);
         return;
@@ -146,7 +146,7 @@ export function Crossword() {
       row += drow;
       col += dcol;
 
-      const cell = crossword.cells[row][col];
+      const cell = crossword.cellAt(row, col);
       if (!cell.isFillable()) {
         moveToNextClue();
         return;
@@ -168,7 +168,7 @@ export function Crossword() {
     let i = clues.findIndex(c => currentClue.equals(c));
     for ( ; ; ) {
       i = (i + (forward ? 1 : -1) + clues.length) % clues.length;
-      const newClue = clues[i];
+      const newClue = clues[i]!;
       if (!newClue.isComplete(crossword) || !skipFinishedClues || crossword.isComplete()) {
         setCurrentClue(newClue);
         setPosition(newClue.initialPosition);
@@ -466,8 +466,8 @@ export function Crossword() {
 
     function touchDistance(touches: TouchList) {
       return Math.hypot(
-        touches[0].clientX - touches[1].clientX,
-        touches[0].clientY - touches[1].clientY);
+        touches[0]!.clientX - touches[1]!.clientX,
+        touches[0]!.clientY - touches[1]!.clientY);
     }
 
     function onTouchStart(e: TouchEvent) {
@@ -500,8 +500,8 @@ export function Crossword() {
       // A point at distance d from the scroll origin moves to d * ratio, so the
       // scroll offset has to absorb the difference.
       const bounds = viewport.getBoundingClientRect();
-      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - bounds.left;
-      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - bounds.top;
+      const midX = (e.touches[0]!.clientX + e.touches[1]!.clientX) / 2 - bounds.left;
+      const midY = (e.touches[0]!.clientY + e.touches[1]!.clientY) / 2 - bounds.top;
       const ratio = next / previous;
       viewport.scrollLeft = (viewport.scrollLeft + midX) * ratio - midX;
       viewport.scrollTop = (viewport.scrollTop + midY) * ratio - midY;

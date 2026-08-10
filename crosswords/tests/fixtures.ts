@@ -60,7 +60,7 @@ export const test = base.extend<Fixtures>({
     if (!match) {
       throw new Error(`Unexpected URL format: ${url}`);
     }
-    const id = match[1];
+    const id = match[1]!;
     await expect(page.getByRole('grid')).toBeVisible();
     // TODO: Delete this once we've migrated to Svelte.
     // eslint-disable-next-line react-hooks/rules-of-hooks

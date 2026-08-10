@@ -27,7 +27,7 @@ const COLOR_STORAGE_KEY = 'crosswords:color';
 const CLIENT_STORAGE_KEY = 'crosswords:client-id';
 
 export function findColor(key: string | null | undefined): PaletteColor {
-  return PALETTE.find(color => color.key === key) ?? PALETTE[0];
+  return PALETTE.find(color => color.key === key) ?? PALETTE[0]!;
 }
 
 // Stores the palette key rather than the hex, so restyling a swatch carries over
@@ -50,7 +50,7 @@ export function loadColor(): PaletteColor | null {
 export function pickColor(taken: Set<string>): PaletteColor {
   const free = PALETTE.filter(color => !taken.has(color.key));
   const choices = free.length > 0 ? free : PALETTE;
-  return choices[Math.floor(Math.random() * choices.length)];
+  return choices[Math.floor(Math.random() * choices.length)]!;
 }
 
 // Not crypto.randomUUID: that is only exposed in a secure context, so it is

@@ -18,34 +18,34 @@ export function createPuzzle(templateStr: string): Puzzle {
 
   for (let i = 1; i < rows - 1; i++) {
     for (let j = 1; j < cols - 1; j++) {
-      const Cell = puzzle.cells[i][j];
-      const s = template[i - 1][j - 1];
+      const cell = puzzle.cellAt(i, j);
+      const s = template[i - 1]?.[j - 1];
       if (s === 'x' || s === undefined) {
-        Cell.type = CellType.black;
+        cell.type = CellType.black;
       } else {
-        Cell.type = CellType.empty;
+        cell.type = CellType.empty;
       }
     }
   }
   for (let i = 0; i < rows; i++) {
-    puzzle.cells[i][0].type = CellType.outside;
-    puzzle.cells[i][cols - 1].type = CellType.outside;
+    puzzle.cellAt(i, 0).type = CellType.outside;
+    puzzle.cellAt(i, cols - 1).type = CellType.outside;
   }
   for (let j = 0; j < cols; j++) {
-    puzzle.cells[0][j].type = CellType.outside;
-    puzzle.cells[rows - 1][j].type = CellType.outside;
+    puzzle.cellAt(0, j).type = CellType.outside;
+    puzzle.cellAt(rows - 1, j).type = CellType.outside;
   }
 
   for (; ; ) {
     let changed = false;
     for (let i = 1; i < rows - 1; i++) {
       for (let j = 1; j < cols - 1; j++) {
-        if (puzzle.cells[i][j].type === CellType.black && (
-            puzzle.cells[i][j - 1].type === CellType.outside ||
-            puzzle.cells[i][j + 1].type === CellType.outside ||
-            puzzle.cells[i - 1][j].type === CellType.outside ||
-            puzzle.cells[i + 1][j].type === CellType.outside)) {
-            puzzle.cells[i][j].type = CellType.outside;
+        if (puzzle.cellAt(i, j).type === CellType.black && (
+            puzzle.cellAt(i, j - 1).type === CellType.outside ||
+            puzzle.cellAt(i, j + 1).type === CellType.outside ||
+            puzzle.cellAt(i - 1, j).type === CellType.outside ||
+            puzzle.cellAt(i + 1, j).type === CellType.outside)) {
+            puzzle.cellAt(i, j).type = CellType.outside;
             changed = true;
         }
       }
@@ -58,16 +58,16 @@ export function createPuzzle(templateStr: string): Puzzle {
   let clueNumber = 1;
   for (let i = 1; i < rows - 1; i++) {
     for (let j = 1; j < cols - 1; j++) {
-      if (!puzzle.cells[i][j].isFillable()) {
+      if (!puzzle.cellAt(i, j).isFillable()) {
        continue;
       }
 
       let across = false;
       let down = false;
-      if (!puzzle.cells[i][j - 1].isFillable() && puzzle.cells[i][j + 1].isFillable()) {
+      if (!puzzle.cellAt(i, j - 1).isFillable() && puzzle.cellAt(i, j + 1).isFillable()) {
         across = true;
       }
-      if (!puzzle.cells[i - 1][j].isFillable() && puzzle.cells[i + 1][j].isFillable()) {
+      if (!puzzle.cellAt(i - 1, j).isFillable() && puzzle.cellAt(i + 1, j).isFillable()) {
         down = true;
       }
 
@@ -78,7 +78,7 @@ export function createPuzzle(templateStr: string): Puzzle {
         puzzle.clues.push(new Clue(clueNumber, ClueDirection.down, i, j));
       }
       if (across || down) {
-        puzzle.cells[i][j].clueNumber = clueNumber++;
+        puzzle.cellAt(i, j).clueNumber = clueNumber++;
       }
     }
   }
@@ -86,7 +86,7 @@ export function createPuzzle(templateStr: string): Puzzle {
   for (const clue of puzzle.clues) {
     const currentPosition = new Position(clue.initialPosition.row, clue.initialPosition.col);
     while (true) {
-      const currentCell = puzzle.cells[currentPosition.row][currentPosition.col];
+      const currentCell = puzzle.cellAt(currentPosition.row, currentPosition.col);
       if (!currentCell.isFillable()) {
         break;
       }
