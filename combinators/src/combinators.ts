@@ -39,6 +39,9 @@ export function parseExpression(input: string): CombinatorExpression {
 
   function parseAtom(): CombinatorExpression {
     const char = input[pos++];
+    if (char === undefined) {
+      throw new Error('Unexpected end of input');
+    }
 
     if (char === '(') {
       let out = parseAtom();

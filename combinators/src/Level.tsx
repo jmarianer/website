@@ -21,7 +21,7 @@ function tryIt(inputExpr: CombinatorExpression, source: string, target: string, 
 
     if (win) {
       sourceReductions.length = sourceReductions.findIndex(e => set2.has(e.toString())) + 1;
-      const common = sourceReductions[sourceReductions.length-1].toString();
+      const common = sourceReductions[sourceReductions.length-1]!.toString();
       targetReductions.length = targetReductions.findIndex(e => e.toString() === common);
 
       targetReductions.reverse();
@@ -46,9 +46,9 @@ function tryIt(inputExpr: CombinatorExpression, source: string, target: string, 
 export function Level() {
   const {id: stringId} = useParams();
   const id = parseInt(stringId!, 10);
-  const {description, source, target, title, allowedCombinators: allowedCombinatorNames } = levels[id - 1];
+  const {description, source, target, title, allowedCombinators: allowedCombinatorNames } = levels[id - 1]!;
   const allowedCombinators = Object.fromEntries(
-    allowedCombinatorNames.split('').map(name => [name, allBasicCombinators[name]])
+    allowedCombinatorNames.split('').map(name => [name, allBasicCombinators[name]!])
   );
 
   const [exprString, setExprString] = useState('');

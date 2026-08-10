@@ -23,12 +23,12 @@ function reduceOnce(e: CombinatorExpression, basicCombinators: Record<string, Ba
 
   const [func, ...args] = getArgs(e);
   if (func instanceof Combinator && func.value in basicCombinators) {
-    const {argNames, template} = basicCombinators[func.value];
+    const {argNames, template} = basicCombinators[func.value]!;
     if (args.length === argNames.length) {
       const s = parseExpression(template);
       const substitutions: Record<string, CombinatorExpression> = {};
       for (let i = 0; i < argNames.length; ++i) {
-        substitutions[argNames[i]] = args[i];
+        substitutions[argNames[i]!] = args[i]!;
       }
       return substitute(s, substitutions);
     }
@@ -59,7 +59,7 @@ function getArgs(e: CombinatorExpression): CombinatorExpression[] {
 
 export function substitute(expr: CombinatorExpression, substitutions: Record<string, CombinatorExpression>): CombinatorExpression {
   if (expr instanceof Variable && expr.value in substitutions) {
-    return substitutions[expr.value];
+    return substitutions[expr.value]!;
   }
   if (expr instanceof Application) {
     return new Application(substitute(expr.left, substitutions), substitute(expr.right, substitutions));
