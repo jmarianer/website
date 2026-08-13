@@ -1,5 +1,13 @@
 provider "google" {
-  project = "prefab-conquest-186122"
+  project               = "prefab-conquest-186122"
+  billing_project       = "prefab-conquest-186122"
+  user_project_override = true
+}
+
+provider "google-beta" {
+  project               = "prefab-conquest-186122"
+  billing_project       = "prefab-conquest-186122"
+  user_project_override = true
 }
 
 resource "google_compute_global_address" "joeym-org-ip" {
