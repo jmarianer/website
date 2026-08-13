@@ -57,15 +57,22 @@ export function Crossword() {
 
   // One update rather than three writes, so a letter never briefly renders in
   // the previous author's colour. Clearing a cell drops the authorship with it.
+  // Retyping the same letter that's already there keeps the original author's
+  // colour and pencil state, so filling in whole words (not just the gaps)
+  // still shows who got each letter first. That only holds while pencil/pen
+  // status matches what's already in the cell; inking over pencil (or vice
+  // versa) always claims the cell for whoever just wrote it.
   function setSolution(key: string, pencil: boolean = false) {
     if (!position || !crossword) {
       return;
     }
     const written = key.trim().length > 0;
+    const retypingSameLetter = written && !!cell && !cell.isEmpty() &&
+      cell.solution === key && cell.isPencil === pencil;
     update(child(dbRef, `cells/${position.row}/${position.col}`), {
       solution: key,
-      author: written ? color.key : '',
-      isPencil: written && pencil,
+      author: retypingSameLetter ? cell.author : (written ? color.key : ''),
+      isPencil: retypingSameLetter ? cell.isPencil : (written && pencil),
     });
   }
 
