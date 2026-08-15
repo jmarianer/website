@@ -12,7 +12,7 @@ locals {
     id = "902f9ea3332ab8ccec26ab9d55aa5949"
   }
 
-  # Cloudflare zone => subdomains that get an A record to the GCP LB IP ("" = zone apex, "@").
+  # Cloudflare zone => subdomains that get an A record to the GCP IP address ("" = zone apex, "@").
   zone_subdomains = {
     "joeym.org" = [
       "", "crosswords", "combinators", "quickerpass", "wordsearch", "lok-solver", "knight-spiral",
@@ -30,6 +30,42 @@ locals {
       }
     }
   ]...)
+
+  # Fastmail records under the joeym.org zone.
+  fastmail_dns_records = {
+    mx1 = {
+      name     = "@"
+      type     = "MX"
+      content  = "in1-smtp.messagingengine.com"
+      priority = 10
+    }
+    mx2 = {
+      name     = "@"
+      type     = "MX"
+      content  = "in2-smtp.messagingengine.com"
+      priority = 20
+    }
+    spf = {
+      name    = "@"
+      type    = "TXT"
+      content = "v=spf1 include:spf.messagingengine.com ?all"
+    }
+    dkim_fm1 = {
+      name    = "fm1._domainkey"
+      type    = "CNAME"
+      content = "fm1.joeym.org.dkim.fmhosted.com"
+    }
+    dkim_fm2 = {
+      name    = "fm2._domainkey"
+      type    = "CNAME"
+      content = "fm2.joeym.org.dkim.fmhosted.com"
+    }
+    dkim_fm3 = {
+      name    = "fm3._domainkey"
+      type    = "CNAME"
+      content = "fm3.joeym.org.dkim.fmhosted.com"
+    }
+  }
 }
 
 # Zones and A records
@@ -58,61 +94,13 @@ resource "cloudflare_dns_record" "joeym_www" {
   proxied = false
 }
 
-# --- Fastmail: MX ---
-
-resource "cloudflare_dns_record" "joeym_mx1" {
+# Fastmail: MX, SPF, DKIM (fm1/fm2/fm3)
+resource "cloudflare_dns_record" "fastmail" {
+  for_each = local.fastmail_dns_records
   zone_id  = cloudflare_zone.zone["joeym.org"].id
-  name     = "@"
-  type     = "MX"
-  content  = "in1-smtp.messagingengine.com"
-  priority = 10
+  name     = each.value.name
+  type     = each.value.type
+  content  = each.value.content
+  priority = try(each.value.priority, null)
   ttl      = 14400
-}
-
-resource "cloudflare_dns_record" "joeym_mx2" {
-  zone_id  = cloudflare_zone.zone["joeym.org"].id
-  name     = "@"
-  type     = "MX"
-  content  = "in2-smtp.messagingengine.com"
-  priority = 20
-  ttl      = 14400
-}
-
-# --- Fastmail: SPF ---
-
-resource "cloudflare_dns_record" "joeym_spf" {
-  zone_id = cloudflare_zone.zone["joeym.org"].id
-  name    = "@"
-  type    = "TXT"
-  content = "v=spf1 include:spf.messagingengine.com ?all"
-  ttl     = 14400
-}
-
-# --- Fastmail: DKIM (fm1/fm2/fm3) ---
-
-resource "cloudflare_dns_record" "joeym_dkim_fm1" {
-  zone_id = cloudflare_zone.zone["joeym.org"].id
-  name    = "fm1._domainkey"
-  type    = "CNAME"
-  content = "fm1.joeym.org.dkim.fmhosted.com"
-  ttl     = 14400
-  proxied = false
-}
-
-resource "cloudflare_dns_record" "joeym_dkim_fm2" {
-  zone_id = cloudflare_zone.zone["joeym.org"].id
-  name    = "fm2._domainkey"
-  type    = "CNAME"
-  content = "fm2.joeym.org.dkim.fmhosted.com"
-  ttl     = 14400
-  proxied = false
-}
-
-resource "cloudflare_dns_record" "joeym_dkim_fm3" {
-  zone_id = cloudflare_zone.zone["joeym.org"].id
-  name    = "fm3._domainkey"
-  type    = "CNAME"
-  content = "fm3.joeym.org.dkim.fmhosted.com"
-  ttl     = 14400
-  proxied = false
 }
