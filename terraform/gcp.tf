@@ -14,27 +14,13 @@ resource "google_compute_global_address" "joeym-org-ip" {
   name = "joeym-org-ip"
 }
 
-locals {
-  domains = toset([
-    "joeym.org",
-    "crosswords.joeym.org",
-    "combinators.joeym.org",
-    "boobtree.com",
-    "passthepic.com",
-    "quickerpass.joeym.org",
-    "wordsearch.joeym.org",
-    "lok-solver.joeym.org",
-    "knight-spiral.joeym.org",
-  ])
-}
-
 // HTTP to HTTPS redirect
 resource "google_compute_global_forwarding_rule" "forwarding-rule" {
   name = "joeym-org-http"
 
-  ip_address = google_compute_global_address.joeym-org-ip.self_link
+  ip_address  = google_compute_global_address.joeym-org-ip.self_link
   ip_protocol = "TCP"
-  port_range = "80"
+  port_range  = "80"
 
   target = google_compute_target_http_proxy.http-proxy.self_link
 }
@@ -48,30 +34,30 @@ resource "google_compute_url_map" "http-redirect-map" {
   name = "joeym-org-http-redirect"
 
   default_url_redirect {
-    https_redirect = true
+    https_redirect         = true
     redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
-    strip_query = true
+    strip_query            = true
   }
 }
 
 // HTTPS setup
 resource "google_compute_global_forwarding_rule" "forwarding-rule-https" {
-  name = "joeym-org-https"
-  target = google_compute_target_https_proxy.https-proxy.self_link
-  ip_address = google_compute_global_address.joeym-org-ip.self_link
+  name        = "joeym-org-https"
+  target      = google_compute_target_https_proxy.https-proxy.self_link
+  ip_address  = google_compute_global_address.joeym-org-ip.self_link
   ip_protocol = "TCP"
-  port_range = "443"
+  port_range  = "443"
 }
 
 resource "google_compute_target_https_proxy" "https-proxy" {
-  name    = "joeym-org"
-  url_map = google_compute_url_map.url-map.id
+  name             = "joeym-org"
+  url_map          = google_compute_url_map.url-map.id
   ssl_certificates = [for cert in google_compute_managed_ssl_certificate.ssl_cert : cert.self_link]
 }
 
 resource "google_compute_managed_ssl_certificate" "ssl_cert" {
-  for_each = local.domains
-  name = "ssl-cert-${replace(each.value, ".", "-")}"
+  for_each = toset(keys(local.websites))
+  name     = "ssl-cert-${replace(each.value, ".", "-")}"
 
   managed {
     domains = [each.value]
@@ -83,7 +69,7 @@ resource "google_compute_url_map" "url-map" {
   default_service = google_compute_backend_bucket.backend-bucket["joeym.org"].id
 
   dynamic "host_rule" {
-    for_each = local.domains
+    for_each = toset(keys(local.websites))
     content {
       hosts        = [host_rule.value]
       path_matcher = replace(host_rule.value, ".", "-")
@@ -91,7 +77,7 @@ resource "google_compute_url_map" "url-map" {
   }
 
   dynamic "path_matcher" {
-    for_each = [for d in local.domains : d]
+    for_each = [for d in toset(keys(local.websites)) : d]
     content {
       name            = replace(path_matcher.value, ".", "-")
       default_service = google_compute_backend_bucket.backend-bucket[path_matcher.value].id
@@ -105,16 +91,16 @@ resource "google_compute_url_map" "url-map" {
 
 // Backends and buckets
 resource "google_compute_backend_bucket" "backend-bucket" {
-  for_each    = local.domains
+  for_each    = toset(keys(local.websites))
   name        = replace(each.value, ".", "-")
   bucket_name = google_storage_bucket.bucket[each.value].name
   enable_cdn  = true
 }
 
 resource "google_storage_bucket" "bucket" {
-  for_each    = local.domains
-  name = replace(each.value, ".", "-")
-  location    = "US"
+  for_each = toset(keys(local.websites))
+  name     = replace(each.value, ".", "-")
+  location = "US"
 
   website {
     main_page_suffix = "index.html"
@@ -122,7 +108,7 @@ resource "google_storage_bucket" "bucket" {
   }
 }
 resource "google_storage_bucket_iam_member" "public_read" {
-  for_each = local.domains
+  for_each = toset(keys(local.websites))
   bucket   = google_storage_bucket.bucket[each.value].name
   role     = "roles/storage.objectViewer"
   member   = "allUsers"
