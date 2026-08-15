@@ -48,7 +48,7 @@ locals {
     spf = {
       name    = "@"
       type    = "TXT"
-      content = "v=spf1 include:spf.messagingengine.com ?all"
+      content = "\"v=spf1 include:spf.messagingengine.com ?all\""
     }
     dkim_fm1 = {
       name    = "fm1._domainkey"
@@ -83,15 +83,6 @@ resource "cloudflare_dns_record" "root" {
   content  = google_compute_global_address.joeym-org-ip.address
   ttl      = 14400
   proxied  = false
-}
-
-resource "cloudflare_dns_record" "joeym_www" {
-  zone_id = cloudflare_zone.zone["joeym.org"].id
-  name    = "www"
-  type    = "A"
-  content = google_compute_global_address.joeym-org-ip.address
-  ttl     = 14400
-  proxied = false
 }
 
 # Fastmail: MX, SPF, DKIM (fm1/fm2/fm3)
