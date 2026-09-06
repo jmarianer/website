@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    cloudflare = {
-      source  = "cloudflare/cloudflare"
-      version = "~> 5.21.1"
-    }
-  }
-}
-
 locals {
   cloudflare_account = {
     id = "902f9ea3332ab8ccec26ab9d55aa5949"

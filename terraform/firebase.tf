@@ -1,14 +1,5 @@
 // The Firebase Realtime Database shared by crosswords, boobtree, and
-// passthepic.
-
-resource "google_project_service" "default" {
-  for_each = toset([
-    "cloudbilling.googleapis.com",
-    "cloudresourcemanager.googleapis.com",
-    "firebase.googleapis.com",
-  ])
-  service = each.key
-}
+// passthepic. Project-wide API enablement lives in gcp.tf.
 
 resource "google_firebase_database_instance" "default" {
   provider        = google-beta
