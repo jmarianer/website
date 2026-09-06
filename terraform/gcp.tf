@@ -2,13 +2,19 @@ provider "google" {
   project               = "prefab-conquest-186122"
   billing_project       = "prefab-conquest-186122"
   user_project_override = true
+  region                = "us-central1"
+  zone                  = "us-central1-a"
 }
 
 provider "google-beta" {
   project               = "prefab-conquest-186122"
   billing_project       = "prefab-conquest-186122"
   user_project_override = true
+  region                = "us-central1"
+  zone                  = "us-central1-a"
 }
+
+data "google_client_config" "default" {}
 
 // Project-wide API enablement, consumed by firebase.tf, gke.tf and cloudsql.tf.
 resource "google_project_service" "default" {

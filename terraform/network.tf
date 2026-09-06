@@ -3,6 +3,5 @@ data "google_compute_network" "default" {
 }
 
 data "google_compute_subnetwork" "default" {
-  name   = "default"
-  region = "us-central1"
+  name = "default"
 }

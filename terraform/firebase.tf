@@ -2,9 +2,10 @@
 // passthepic. Project-wide API enablement lives in gcp.tf.
 
 resource "google_firebase_database_instance" "default" {
-  provider        = google-beta
-  region          = "us-central1"
-  instance_id     = "prefab-conquest-186122-default-rtdb"
+  provider = google-beta
+  // Unlike most resources, region is required here rather than inherited.
+  region          = data.google_client_config.default.region
+  instance_id     = "${data.google_client_config.default.project}-default-rtdb"
   type            = "DEFAULT_DATABASE"
   deletion_policy = "PREVENT"
 }

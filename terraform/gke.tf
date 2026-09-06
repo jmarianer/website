@@ -1,9 +1,9 @@
 resource "google_container_cluster" "primary" {
-  name     = "primary"
-  location = "us-central1-a"
+  name = "primary"
+  location = data.google_client_config.default.zone
 
-  // Stated explicitly rather than defaulted: this is the same VPC Cloud SQL
-  // peers into, and that shared network is the point.
+  // Stated explicitly rather than defaulted: this is the same VPC the Cloud
+  // SQL endpoint lives in, and that shared network is the point.
   network = data.google_compute_network.default.id
 
   remove_default_node_pool = true
