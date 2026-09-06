@@ -1,5 +1,5 @@
 resource "google_container_cluster" "primary" {
-  name = "primary"
+  name     = "primary"
   location = data.google_client_config.default.zone
 
   // Stated explicitly rather than defaulted: this is the same VPC the Cloud
