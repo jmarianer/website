@@ -16,15 +16,12 @@ provider "google-beta" {
 
 data "google_client_config" "default" {}
 
-// Project-wide API enablement, consumed by firebase.tf, gke.tf and cloudsql.tf.
+// Project-wide API enablement, consumed by firebase.tf.
 resource "google_project_service" "default" {
   for_each = toset([
     "cloudbilling.googleapis.com",
     "cloudresourcemanager.googleapis.com",
-    "container.googleapis.com",
-    "dns.googleapis.com",
     "firebase.googleapis.com",
-    "sqladmin.googleapis.com",
   ])
   service = each.key
 }
