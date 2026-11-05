@@ -10,6 +10,7 @@ locals {
     ]
     "boobtree.com"   = [""]
     "passthepic.com" = [""]
+    "wrongtime.org"  = [""]
   }
 
   # One A record per (zone, subdomain) pair in zone_subdomains, keyed by full domain name.
@@ -60,6 +61,12 @@ locals {
 }
 
 # Zones and A records
+# wrongtime.org was registered through Cloudflare, which created its zone already.
+import {
+  to = cloudflare_zone.zone["wrongtime.org"]
+  id = "5f5d7ecab5b0136e2c3d5da1c53f26f3"
+}
+
 resource "cloudflare_zone" "zone" {
   for_each = toset(keys(local.zone_subdomains))
   account  = local.cloudflare_account

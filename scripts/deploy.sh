@@ -52,13 +52,19 @@ deploy_wordsearch() {
   gcloud storage cp -r dist/* gs://wordsearch-joeym-org
 }
 
+deploy_wrongtime() {
+  cd "$root/wrongtime"
+  pnpm build
+  gcloud storage cp -r dist/* gs://wrongtime-org
+}
+
 deploy_website() {
   cd "$root/website"
   bundle exec jekyll build
   gcloud storage cp -r _site/* gs://joeym-org
 }
 
-all_projects="boobtree combinators crosswords knight-spiral lok-solver quickerpass wordsearch website"
+all_projects="boobtree combinators crosswords knight-spiral lok-solver quickerpass wordsearch wrongtime website"
 
 if [ $# -eq 0 ]; then
   # shellcheck disable=SC2086
@@ -74,6 +80,7 @@ for project in "$@"; do
     lok-solver) deploy_lok_solver ;;
     quickerpass) deploy_quickerpass ;;
     wordsearch) deploy_wordsearch ;;
+    wrongtime) deploy_wrongtime ;;
     website) deploy_website ;;
     *)
       echo "unknown project: $project" >&2
