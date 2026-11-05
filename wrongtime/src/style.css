@@ -1,0 +1,220 @@
+:root {
+  --bg: #cfe6f5;
+  --ink: #12324a;
+  --muted: #4f6e85;
+  --rule: #9cc3dd;
+  --mark: #d6361f;
+  --panel: #e3f0f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-stretch: 100%;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+a:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.site {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* The one loud thing: the wrong abbreviation, struck out. */
+.abbrs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35em;
+  margin: 2.5rem 0 1.25rem;
+  font-size: clamp(4.5rem, 24vw, 10.5rem);
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.wrong {
+  position: relative;
+  color: var(--muted);
+  opacity: 0.75;
+}
+.wrong::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 50%;
+  height: 0.1em;
+  background: var(--mark);
+  border-radius: 0.05em;
+  transform: rotate(-9deg);
+  clip-path: inset(0 100% 0 0);
+  animation: strike 0.5s 0.3s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+@keyframes strike {
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrong::after {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 750;
+  font-stretch: 110%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.lede {
+  margin: 0 0 2.5rem;
+  font-size: 1.2rem;
+}
+
+h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+  font-stretch: 110%;
+  line-height: 1.25;
+}
+p {
+  margin: 0 0 1rem;
+}
+
+/* Live clocks */
+.clocks {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 0.25rem 1.25rem;
+}
+.clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+}
+.clock + .clock {
+  border-top: 1px solid var(--rule);
+}
+.where {
+  font-weight: 600;
+}
+.where small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.time {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 90%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.time .zone {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 0.3em;
+}
+.next {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Advice list: options, not steps, so no numbers. */
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.options li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.options li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.options strong {
+  display: block;
+  font-weight: 700;
+  font-stretch: 105%;
+}
+.example {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.05rem 0.45rem;
+}
+.best {
+  color: var(--mark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-left: 0.35rem;
+}
+
+.testbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #fff4c2;
+  color: #3a3000;
+  border-bottom: 1px solid #e0cf73;
+  font-size: 0.9rem;
+}
+.testbar a[aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 3.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}

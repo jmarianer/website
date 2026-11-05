@@ -1,0 +1,10 @@
+{
+  // No framework: the browser is the only target and Vite does the emitting.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

@@ -10,6 +10,7 @@ Each subdirectory corresponds to a different website:
 - `lok-solver` – [lok-solver.joeym.org](https://lok-solver.joeym.org)
 - `quickerpass` – [Something I'm trying for blood donations](https://quickerpass.joeym.org)
 - `wordsearch` – [wordsearch.joeym.org](https://wordsearch.joeym.org)
+- `wrongtime` – [wrongtime.org](https://wrongtime.org)
 
 ## Install
 
@@ -32,6 +33,7 @@ is a separate Ruby/Jekyll site:
 | lok-solver    | `cd lok-solver && pnpm start`     |
 | quickerpass   | `cd quickerpass && pnpm dev`      |
 | wordsearch    | `cd wordsearch && pnpm start`     |
+| wrongtime     | `cd wrongtime && pnpm start`      |
 
 boobtree builds two brands from one codebase and can serve them separately:
 `pnpm dev-boobtree` / `pnpm dev-passthepic`. Add `-- --host 192.xxx.xxx.xxx` to

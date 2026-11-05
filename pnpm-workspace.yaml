@@ -6,6 +6,7 @@ packages:
   - lok-solver
   - quickerpass
   - wordsearch
+  - wrongtime
 allowBuilds:
   '@deepkit/type-compiler': true
   '@deepkit/vite': true

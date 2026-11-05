@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-zone="{{key}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wrong Time: {{std}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:title" content="You probably meant a different time zone" />
+    <meta property="og:description" content="{{description}}" />
+    <link rel="canonical" href="{{pageUrl}}" />
+    <meta property="og:url" content="{{pageUrl}}" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#cfe6f5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="site" href="/">wrongtime.org</a>
+
+      <div class="abbrs" aria-hidden="true">
+        <span class="wrong">{{std}}</span>
+        <span class="right">{{dst}}</span>
+      </div>
+
+      <h1 id="headline">{{std}} only means {{stdUtc}}.</h1>
+      <p class="lede" id="lede">
+        For most of the year {{whereList}} are on {{name}} Daylight Time, {{dstUtc}}, so “3 pm
+        {{std}}” is actually 4 pm there. Someone sent you this page because the time you wrote is
+        probably an hour off.
+      </p>
+
+      <section aria-labelledby="now" id="clockSection" hidden>
+        <h2 id="now">What time it is in {{name}} Time right now</h2>
+        <div class="clocks">
+          <div class="clock">
+            <div class="where">
+              <span>{{where}}</span>
+              <small>Changes clocks twice a year</small>
+            </div>
+            <div class="time">
+              <span id="mainTime">–</span><span class="zone" id="mainZone"></span>
+            </div>
+          </div>
+          <div class="clock">
+            <div class="where">
+              <span>{{excWhere}}</span>
+              <small>{{excNote}}</small>
+            </div>
+            <div class="time"><span id="excTime">–</span><span class="zone">{{excZone}}</span></div>
+          </div>
+        </div>
+        <p class="next" id="next"></p>
+      </section>
+
+      <section aria-labelledby="instead">
+        <h2 id="instead">What to write instead</h2>
+        <ul class="options">
+          <li>
+            <strong>Name a city.<span class="best">Best</span></strong>
+            It’s right in every season, and nobody has to remember what the D stands for.<br />
+            <span class="example">3 pm {{city}} time</span>
+          </li>
+          <li>
+            <strong>Or use the abbreviation for the day of the event.</strong>
+            <span
+              >Not for today. A meeting on July 10 is in {{dst}} even if you send the invite in
+              January.</span
+            >
+            <br />
+            <span class="example">July 10, 3 pm {{dst}}</span>
+          </li>
+          <li>
+            <strong>Or give the UTC offset.</strong>
+            Unambiguous anywhere in the world, if a little robotic.<br />
+            <span class="example" id="offsetExample">3 pm {{dstUtc}}</span>
+          </li>
+          <li>
+            <strong>Or just send a calendar invite.</strong>
+            It converts to everyone’s local time for you.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="generic">
+        <h2 id="generic">Why not just say “{{generic}}”?</h2>
+        <div>{{genericBody}}</div>
+      </section>
+
+      <footer>
+        <p>{{sameGoes}}</p>
+        <p>Wrote it correctly and got sent here anyway? Forward this page back to them.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
