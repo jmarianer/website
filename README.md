@@ -6,6 +6,7 @@ Each subdirectory corresponds to a different website:
 - `boobtree` – [Pass the Pic](https://passthepic.com) / [boobtree.com](https://boobtree.com)
 - `combinators` – [Untitled combinators game](https://combinators.joeym.org)
 - `crosswords` – [Crosswords app](https://crosswords.joeym.org)
+- `great-circle` – [Great-circle plotter](https://great-circle.joeym.org)
 - `knight-spiral` – [knight-spiral.joeym.org](https://knight-spiral.joeym.org)
 - `lok-solver` – [lok-solver.joeym.org](https://lok-solver.joeym.org)
 - `quickerpass` – [Something I'm trying for blood donations](https://quickerpass.joeym.org)
@@ -29,6 +30,7 @@ is a separate Ruby/Jekyll site:
 | boobtree      | `cd boobtree && pnpm dev`         |
 | combinators   | `cd combinators && pnpm start`    |
 | crosswords    | `cd crosswords && pnpm start`     |
+| great-circle  | `cd great-circle && pnpm start`   |
 | knight-spiral | `cd knight-spiral && pnpm start`  |
 | lok-solver    | `cd lok-solver && pnpm start`     |
 | quickerpass   | `cd quickerpass && pnpm dev`      |

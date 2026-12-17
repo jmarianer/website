@@ -1,0 +1,433 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Theme: the same palette as wordsearch and knight-spiral (their layout.scss). light-dark()
+   follows color-scheme, which data-theme on <html> can pin. */
+:root {
+  color-scheme: light dark;
+
+  --paper-1: light-dark(#f5f1e8, #1a2230);
+  --paper-2: light-dark(#e8dcc6, #0f1620);
+  --card: light-dark(#ffffff, #1c2738);
+  --ink: light-dark(#2c3e50, #e8eef5);
+  --ink-2: light-dark(#4a5b6e, #b8c2cd);
+  --ink-3: light-dark(#8696a8, #7d8b9c);
+  --ink-4: light-dark(#b8c2cd, #4d5a6c);
+  --line: light-dark(#d9d4c5, #2c3a4e);
+  --line-2: light-dark(#ebe6d8, #243043);
+  --accent: light-dark(#4a90e2, #6ba6ea);
+  --chip-bg: light-dark(#f0ece0, #243043);
+  --shadow-card: light-dark(0 8px 25px rgba(44, 62, 80, 0.12), 0 8px 25px rgba(0, 0, 0, 0.4));
+  --bad: #c0392b;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius: 4px;
+  --radius-lg: 12px;
+
+  /* The map, read by script when painting it. The sea is a card; the land is ink. */
+  --map-sea: var(--card);
+  --map-land: light-dark(#2c3e50, #b8c2cd);
+  --map-graticule: var(--line-2);
+  --map-border: light-dark(#8696a8, #4d5a6c);
+  --map-back: var(--paper-2);
+  --map-crease: var(--line);
+  /* Routes in wordsearch's pen blue, range rings in red. */
+  --map-route: light-dark(#0000ff, #6ba6ea);
+  --map-ring: light-dark(#c0392b, #e0705f);
+
+  background: linear-gradient(135deg, var(--paper-1) 0%, var(--paper-2) 100%);
+  color: var(--ink);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- header: title, route and suggestions */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 2.25rem;
+  white-space: nowrap;
+}
+
+.route {
+  flex: 1 1 20rem;
+  max-width: 44rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fields {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#q {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+select {
+  height: 2.25rem;
+  padding: 0 0.4rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  min-height: 1.75rem;
+  font-size: 0.85rem;
+}
+
+#tip > span {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+#tip button {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  background: var(--chip-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#tip button b {
+  font-family: var(--mono);
+}
+
+#tip button[data-example] {
+  font-family: var(--mono);
+}
+
+/* ---------- the map, and what floats over it */
+
+#stage {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage.grab {
+  cursor: grabbing;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+#wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Place codes, positioned by script. */
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* The legs: a card that folds up to its summary line. Above the place labels. */
+#card {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  width: min(23rem, calc(100% - 80px));
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  cursor: auto;
+}
+
+#card summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  list-style-position: inside;
+}
+
+#card .label {
+  margin-inline-end: auto;
+  padding-inline-start: 0.35rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+#card .hint {
+  font-size: small;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+#card[open] summary {
+  margin-bottom: 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  padding: 7px 0;
+  border-top: 1px solid var(--line-2);
+  text-align: end;
+  vertical-align: top;
+}
+
+th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-top: 0;
+}
+
+td:first-child,
+th:first-child {
+  text-align: start;
+  padding-inline-end: 0.6rem;
+}
+
+td + td,
+th + th {
+  white-space: nowrap;
+  padding-inline-start: 0.75rem;
+}
+
+td {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+td b {
+  letter-spacing: 0.05em;
+}
+
+td small {
+  display: block;
+  font-family: initial;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+tfoot td {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+
+.note {
+  margin-top: 0.6rem;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+/* Over-the-map controls share the card's look. */
+#zoom {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+#zoom button {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Rotate only shows for the shapes that can spin. */
+#mapopts {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#mapopts label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  font-size: 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+#mapopts label[hidden] {
+  display: none;
+}
+
+#mapopts input {
+  accent-color: var(--accent);
+}
+
+/* ---------- footer: which map */
+
+footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+#modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#modes button {
+  padding: 0.4rem 0.8rem;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+}
+
+#modes button + button {
+  border-inline-start: 1px solid var(--line-2);
+}
+
+#modes [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--card);
+}
+
+#say {
+  min-height: 1.4em;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 0.6rem 0.75rem;
+  }
+
+  #modes button {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}

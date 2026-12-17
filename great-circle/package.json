@@ -1,0 +1,32 @@
+{
+  "name": "great-circle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "BROWSER=open vite dev --open",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "prettier --check --ignore-path ../.gitignore --ignore-path .prettierignore . && eslint .",
+    "format": "prettier --write --ignore-path ../.gitignore --ignore-path .prettierignore ."
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "geographiclib-geodesic": "^2.2.0",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "eslint": "^10.17.0",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.10"
+  }
+}

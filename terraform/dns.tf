@@ -7,6 +7,7 @@ locals {
   zone_subdomains = {
     "joeym.org" = [
       "", "crosswords", "combinators", "quickerpass", "wordsearch", "lok-solver", "knight-spiral",
+      "great-circle",
     ]
     "boobtree.com"   = [""]
     "passthepic.com" = [""]

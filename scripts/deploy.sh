@@ -28,6 +28,12 @@ deploy_crosswords() {
   gcloud storage cp -r dist/* gs://crosswords-joeym-org
 }
 
+deploy_great_circle() {
+  cd "$root/great-circle"
+  pnpm build
+  gcloud storage cp -r dist/* gs://great-circle-joeym-org
+}
+
 deploy_knight_spiral() {
   cd "$root/knight-spiral"
   pnpm build
@@ -64,7 +70,7 @@ deploy_website() {
   gcloud storage cp -r _site/* gs://joeym-org
 }
 
-all_projects="boobtree combinators crosswords knight-spiral lok-solver quickerpass wordsearch wrongtime website"
+all_projects="boobtree combinators crosswords great-circle knight-spiral lok-solver quickerpass wordsearch wrongtime website"
 
 if [ $# -eq 0 ]; then
   # shellcheck disable=SC2086
@@ -76,6 +82,7 @@ for project in "$@"; do
     boobtree) deploy_boobtree ;;
     combinators) deploy_combinators ;;
     crosswords) deploy_crosswords ;;
+    great-circle) deploy_great_circle ;;
     knight-spiral) deploy_knight_spiral ;;
     lok-solver) deploy_lok_solver ;;
     quickerpass) deploy_quickerpass ;;

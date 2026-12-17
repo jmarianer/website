@@ -2,6 +2,7 @@ packages:
   - boobtree
   - combinators
   - crosswords
+  - great-circle
   - knight-spiral
   - lok-solver
   - quickerpass

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Great-circle plotter</title>
+    <meta
+      name="description"
+      content="Plot great-circle routes between airports. Type codes such as VIE-NRT-TLV or a range such as 2000nm@VIE, and read the distances and headings on a globe that unfolds into Dymaxion, Equal Earth, Waterman butterfly and Mercator maps."
+    />
+    <meta property="og:title" content="Great-circle plotter" />
+    <meta property="og:url" content="https://great-circle.joeym.org/" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://great-circle.joeym.org/" />
+    <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a2230" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <header>
+      <h1>Great-circle plotter</h1>
+      <div class="route">
+        <div class="fields">
+          <input
+            id="q"
+            type="text"
+            aria-label="Route or range"
+            placeholder="VIE-NRT-TLV, 2000nm@VIE"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+          <select id="unit" aria-label="Distance unit">
+            <option value="km">km</option>
+            <option value="mi">miles</option>
+            <option value="nm">nautical miles</option>
+          </select>
+        </div>
+        <div id="tip" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="wait">Drawing the map…</div>
+
+      <details id="card">
+        <summary><span class="label">Legs</span><span class="hint" id="hint"></span></summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Leg</th>
+              <th>Heading</th>
+              <th>Distance</th>
+            </tr>
+          </thead>
+          <tbody id="legs"></tbody>
+          <tfoot id="sum"></tfoot>
+        </table>
+        <p class="note">
+          Join codes with hyphens and separate routes with commas. A range ring is a distance, then
+          @, then a code. A place without a code can be given as 48.1N 16.6E. Distances are the
+          shortest path on the WGS84 ellipsoid; airport data from
+          <a href="https://ourairports.com/">OurAirports</a>.
+        </p>
+      </details>
+
+      <div id="zoom">
+        <button id="zi" type="button" aria-label="Zoom in">+</button>
+        <button id="zo" type="button" aria-label="Zoom out">−</button>
+      </div>
+      <div id="mapopts">
+        <label id="rotate"><input id="spin" type="checkbox" checked />Rotate</label>
+        <label><input id="nz" type="checkbox" />Show New Zealand</label>
+      </div>
+    </main>
+
+    <footer>
+      <div id="modes" role="group" aria-label="Map shape">
+        <button type="button" data-m="globe">Globe</button>
+        <button type="button" data-m="dy">Dymaxion</button>
+        <button type="button" data-m="oc">Ocean Dymaxion</button>
+        <button type="button" data-m="ee">Equal Earth</button>
+        <button type="button" data-m="bf">Waterman</button>
+        <button type="button" data-m="merc">Mercator</button>
+      </div>
+      <p id="say"></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
